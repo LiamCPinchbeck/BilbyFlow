@@ -58,7 +58,7 @@ def load_trained_posterior(output_dir, cfg, checkpoint_path=None,
     elif use_checkpoint:
         model_path = os.path.join(output_dir, "checkpoint.pt")
     else:
-        model_path = os.path.join(output_dir, "posterior.pt")
+        model_path = os.path.join(output_dir, "npe.pt")
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"Model file not found: {model_path}")
     print(f"  Model:        {model_path}")
@@ -75,9 +75,12 @@ def load_trained_posterior(output_dir, cfg, checkpoint_path=None,
     if isinstance(raw, dict):
         print("  Detected training checkpoint -- reconstructing from best_state...")
         npe, _ = build_npe(cfg, std)
-        state = torch.load(model_path, map_location="cpu",
-                           weights_only=False)
-        npe.load_state_dict(state.get("best_state", state))
+        state = raw.get("best_state", raw)
+        if any(k.startswith("net._transform.") for k in state):
+            raise RuntimeError(
+                "unconverted v4 checkpoint: run "
+                "`python -m bilbyflow.legacy <v4_dir> <out_dir>` first")
+        npe.load_state_dict(state)
         npe.eval()
         posterior = npe
     else:

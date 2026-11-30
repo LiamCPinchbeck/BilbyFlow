@@ -453,6 +453,10 @@ def build_npe(cfg, std=None, embedding_cls=None, flow_cls=None):
     from bilbyflow.coordinates.sky import MAX_DT_HL
     import numpy as np
 
+    if cfg.get("model_format") == "legacy_v4" and embedding_cls is None:
+        from bilbyflow.legacy import LegacyConv1dResNet, LegacyNSF
+        embedding_cls, flow_cls = LegacyConv1dResNet, LegacyNSF
+
     etype = cfg.get("embedding_type", "conv1d_resnet")
     cls = embedding_cls or _EMBEDDINGS.get(etype)
     if cls is None:

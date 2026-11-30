@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bilbyflow"
-version = "1.1.0"
+version = "1.1.1"
 authors = [
   { name = "Liam Pinchbeck", email = "lcpinchbeck@gmail.com" },
 ]
@@ -34,6 +34,7 @@ pesummary = ["pesummary>=0.13"]
 dev = ["pytest", "ruff"]
 test = ["pytest>=7", "zuko>=1.0"]
 download = ["gwpy>=3.0", "gwosc>=0.7"]
+legacy = ["nflows==0.14"]
 
 [project.scripts]
 bilbyflow-train = "bilbyflow.scripts.train:main"
@@ -61,3 +62,4 @@ addopts = "-q -m 'not slow'"
 
 [tool.setuptools.package-data]
 bilbyflow = ["scripts/*.yaml", "scripts/*.yml"]
+
