@@ -42,7 +42,7 @@ bilbyflow-reweight-real = "bilbyflow.scripts.reweight_real:main"
 bilbyflow-reweight-injections = "bilbyflow.scripts.reweight_injections:main"
 bilbyflow-download-noise = "bilbyflow.scripts.download_noise:main"
 bilbyflow-init = "bilbyflow.scripts.init_scripts:main"
-
+bilbyflow-download-events = "bilbyflow.scripts.download_events:main"
 
 [project.urls]
 Homepage = "https://github.com/LiamCPinchbeck/BilbyFlow"
